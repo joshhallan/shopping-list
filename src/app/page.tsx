@@ -1,103 +1,110 @@
-import Image from "next/image";
+"use client";
+
+import React, { useState, useEffect } from "react";
+
+// A simple type for a shopping list
+interface MealDay {
+  day: string;
+  dinner: string;
+  ingredients: string[];
+}
+
+// Placeholder data to be used for styling and development.
+const STUB_MEAL_PLAN: MealDay[] = [
+  {
+    day: "Monday, October 26, 2025",
+    dinner: "Spaghetti Bolognese",
+    ingredients: [
+      "500g spaghetti",
+      "400g ground beef",
+      "2 cans chopped tomatoes",
+      "1 onion",
+      "2 cloves garlic",
+    ],
+  },
+  {
+    day: "Tuesday, October 27, 2025",
+    dinner: "Chicken Stir-fry",
+    ingredients: [
+      "2 chicken breasts",
+      "1 head broccoli",
+      "1 red bell pepper",
+      "1 packet stir-fry sauce",
+      "100g rice",
+    ],
+  },
+  {
+    day: "Wednesday, October 28, 2025",
+    dinner: "Tacos",
+    ingredients: [
+      "1 pack taco shells",
+      "300g ground beef",
+      "1 pack taco seasoning",
+      "1 lettuce",
+      "1 tomato",
+      "1 red onion",
+      "1 tub sour cream",
+    ],
+  },
+];
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  // Correctly type the state to hold an array of MealDay objects
+  const [mealPlan, setMealPlan] = useState<MealDay[]>([]);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
+  useEffect(() => {
+    // This effect runs once after the component mounts
+    // Set the state with the stub data here
+    setMealPlan(STUB_MEAL_PLAN);
+  }, []);
+
+  const hasMealPlan = mealPlan.length > 0;
+
+  return (
+    <div className="container mx-auto p-4 flex flex-col min-h-[calc(100vh-8rem)]">
+      {hasMealPlan ? (
+        <div className="text-center w-full">
+          <h1 className="text-3xl md:text-5xl font-bold text-gray-800 mb-6">
+            Your Meal Plan
+          </h1>
+          {/* Loop through the mealPlan data to display meal cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {mealPlan.map((meal, index) => (
+              <div
+                key={index}
+                className="bg-white p-6 rounded-lg shadow-md border border-gray-200 text-left"
+              >
+                <h2 className="text-xl font-semibold text-gray-800 mb-2">
+                  {meal.day}
+                </h2>
+                <h3 className="text-lg font-medium text-blue-600 mb-2">
+                  {meal.dinner}
+                </h3>
+                <ul className="list-disc list-inside space-y-1 text-sm text-gray-600">
+                  {meal.ingredients.map((ingredient, i) => (
+                    <li key={i}>{ingredient}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="text-center p-8 bg-gray-100 rounded-lg shadow-inner">
+          <h1 className="text-xl md:text-3xl font-semibold text-gray-700 mb-4">
+            No Active Meal Plan
+          </h1>
+          <p className="text-md md:text-lg text-gray-600 mb-6">
+            Please create a new meal plan to get started.
+          </p>
           <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/add-plan"
+            className="bg-blue-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-blue-700 transition-colors text-lg"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
+            Create a New Plan
           </a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      )}
     </div>
   );
 }
